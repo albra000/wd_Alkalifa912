@@ -1,635 +1,1430 @@
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="ود الخليفة — متجر شحن الألعاب والاشتراكات وخدمات نمو التواصل الاجتماعي (تيك توك، فيسبوك) ورفع المشاهدات واللايكات."/>
-<title>ود الخليفة | متجر شحن الألعاب والاشتراكات وخدمات النمو الاجتماعي</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%237c3aed'/><path d='M7 13l3 3 7-7' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config={theme:{extend:{fontFamily:{display:['Cairo','sans-serif'],body:['Tajawal','sans-serif']},colors:{ink:'#070b16',panel:'#0d1424'}}}}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--grad:linear-gradient(135deg,#7c3aed,#d946ef 55%,#22d3ee)}
-html{scroll-behavior:smooth}
-html,body{overflow-x:clip}
-body{background:#070b16}
-section[id]{scroll-margin-top:90px}
-.bg-grid{background-image:linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);background-size:44px 44px}
-.grad-text{background:linear-gradient(90deg,#c4b5fd,#e879f9,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ltr{direction:ltr;unicode-bidi:isolate}
-.num{font-variant-numeric:tabular-nums}
-.btn-primary{background:var(--grad);background-size:160% 160%;transition:.35s;box-shadow:0 12px 32px -10px rgba(217,70,239,.55)}
-.btn-primary:hover{background-position:100% 100%;transform:translateY(-2px);box-shadow:0 18px 44px -10px rgba(124,58,237,.65)}
-.btn-primary:disabled{opacity:.7;transform:none;cursor:wait}
-.btn-ghost{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);transition:.25s}
-.btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3)}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-radius:1.25rem;backdrop-filter:blur(10px)}
-.card-hover{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .35s}
-.card-hover:hover{transform:translateY(-6px);border-color:rgba(217,70,239,.45);box-shadow:0 24px 55px -22px rgba(124,58,237,.5)}
-.floatcard{background:rgba(13,20,36,.94);border:1px solid rgba(255,255,255,.13);border-radius:1rem;backdrop-filter:blur(12px);box-shadow:0 22px 55px -18px rgba(0,0,0,.75)}
-.input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:.8rem;padding:.7rem 1rem;font-size:.9rem;color:#e2e8f0;outline:none;transition:.2s;font-family:inherit}
-.input::placeholder{color:#5b6a85}
-.input:focus{border-color:#d946ef;box-shadow:0 0 0 3px rgba(217,70,239,.25)}
-.input-error{border-color:#f43f5e!important;box-shadow:0 0 0 3px rgba(244,63,94,.22)!important}
-.chip{display:inline-flex;align-items:center;gap:.3rem;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:9999px;padding:.22rem .65rem;font-size:.68rem;font-weight:700}
-.sec-label{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(217,70,239,.35);background:rgba(217,70,239,.08);color:#e879f9;font-size:.72rem;font-weight:700;border-radius:9999px;padding:.32rem .85rem}
-.sec-label::before{content:'';width:6px;height:6px;border-radius:99px;background:linear-gradient(135deg,#a78bfa,#22d3ee)}
-.btn-mini{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:.7rem;padding:.45rem 1rem;font-size:.78rem;font-weight:700;transition:.25s;white-space:nowrap;color:#e2e8f0;cursor:pointer}
-.btn-mini:hover{background:var(--grad);border-color:transparent;color:#fff}
-.btn-mini.btn-added{background:#10b981;border-color:#10b981;color:#fff}
-.addbtn{position:relative;width:2.6rem;height:2.6rem;border-radius:.8rem;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 8px 22px -8px rgba(217,70,239,.7);transition:.25s;flex-shrink:0;cursor:pointer}
-.addbtn:hover{transform:translateY(-2px) scale(1.06)}
-.addbtn .ic-check{position:absolute;inset:0;margin:auto;opacity:0;transform:scale(.4);transition:.25s}
-.addbtn .ic-plus{transition:.25s}
-.addbtn.added{background:#10b981;box-shadow:0 8px 22px -8px rgba(16,185,129,.7)}
-.addbtn.added .ic-check{opacity:1;transform:scale(1)}
-.addbtn.added .ic-plus{opacity:0;transform:scale(.4) rotate(90deg)}
-.fbtn{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:9999px;padding:.45rem 1.05rem;font-size:.8rem;transition:.25s;color:#94a3b8;cursor:pointer}
-.fbtn:hover{color:#e2e8f0;border-color:rgba(255,255,255,.3)}
-.fbtn.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 22px -8px rgba(217,70,239,.6)}
-.order-addon:has(.addon:checked){border-color:rgba(217,70,239,.55);background:rgba(217,70,239,.08)}
-.addon:checked ~ .cbx{background:linear-gradient(135deg,#7c3aed,#d946ef);border-color:transparent;box-shadow:0 4px 14px -4px rgba(217,70,239,.7)}
-.addon:checked ~ .cbx svg{opacity:1;transform:scale(1)}
-.pay-info{border-radius:.85rem;padding:1rem;font-size:.82rem;line-height:1.9}
-.pay-chip{border:1px solid rgba(255,255,255,.14);border-radius:.45rem;padding:.22rem .55rem;font-size:.62rem;font-weight:800;color:#94a3b8;letter-spacing:.6px;background:rgba(255,255,255,.03)}
-#header.scrolled{background:rgba(7,11,22,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);box-shadow:0 14px 40px -22px rgba(0,0,0,.9)}
-#mobileMenu{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1)}
-#mobileMenu.open{max-height:520px}
-.float-a{animation:floaty 6s ease-in-out infinite}
-.float-b{animation:floaty 7.5s ease-in-out infinite reverse}
-.float-c{animation:floaty 9s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.marquee-track{display:flex;align-items:center;gap:2.75rem;width:max-content;padding-left:2.75rem;animation:marquee 34s linear infinite}
-@keyframes marquee{to{transform:translateX(-50%)}}
-.io{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
-.io.visible{opacity:1;transform:none}
-.bar{transform:scaleY(.12);transform-origin:bottom;transition:transform .9s cubic-bezier(.22,1,.36,1)}
-.visible .bar{transform:scaleY(1)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1)}
-.faq-item.open .chev{transform:rotate(180deg)}
-.faq-item.open .faq-q h4{color:#e879f9}
-.chev{transition:transform .35s}
-.modal-pop{animation:pop .45s cubic-bezier(.22,1.2,.36,1) both}
-@keyframes pop{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
-.draw-circle{stroke-dasharray:166;stroke-dashoffset:166;animation:draw .7s .1s cubic-bezier(.65,0,.45,1) forwards}
-.draw-check{stroke-dasharray:48;stroke-dashoffset:48;animation:draw .45s .6s cubic-bezier(.65,0,.45,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.toast{animation:toastIn .3s ease both}
-@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
-.spin{animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.bump{animation:bumpA .45s ease}
-@keyframes bumpA{40%{transform:scale(1.25)}}
-.pulse-dot{position:relative;display:inline-block}
-.pulse-dot::after{content:'';position:absolute;inset:-3px;border-radius:9999px;background:currentColor;opacity:.5;animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
-@keyframes ping{75%,100%{transform:scale(2.1);opacity:0}}
-.cd-box{width:58px;height:64px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid rgba(251,191,36,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Cairo;font-weight:800;font-size:1.3rem;color:#fde68a;box-shadow:inset 0 0 20px rgba(251,191,36,.08)}
-.cd-box small{font-size:.6rem;color:#fbbf24;font-weight:500;font-family:Tajawal}
-::selection{background:#7c3aed;color:#fff}
-::-webkit-scrollbar{width:9px}
-::-webkit-scrollbar-track{background:#0a0f1d}
-::-webkit-scrollbar-thumb{background:#26304a;border-radius:8px}
-:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ود الخليفة | شحن ألعاب وبطاقات رقمية واشتراكات</title>
+  <meta
+    name="description"
+    content="ود الخليفة — متجر رقمي عربي لشحن الألعاب، البطاقات الرقمية، اشتراكات التطبيقات، وخدمات النمو المشروعة. أسعار واضحة، تسليم سريع، ودعم عربي."
+  />
+  <meta name="theme-color" content="#07110e" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://albra000532.github.io/wd_Alkalifa912/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ود الخليفة" />
+  <meta property="og:title" content="ود الخليفة | متجرك الرقمي الموثوق" />
+  <meta
+    property="og:description"
+    content="شحن ألعاب، بطاقات رقمية، اشتراكات، وخدمات نمو مشروعة — بأسعار واضحة وتجربة عربية كاملة."
+  />
+  <meta property="og:url" content="https://albra000532.github.io/wd_Alkalifa912/" />
+  <meta property="og:locale" content="ar_AR" />
+
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c211b'/%3E%3Crect x='5' y='5' width='54' height='54' rx='12' fill='none' stroke='%23e9c46a' stroke-opacity='.35'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Tahoma,Arial' font-size='34' font-weight='700' fill='%23f4d99a'%3E%D9%88%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./assets/styles.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "ود الخليفة",
+      "alternateName": "WAD AL-KHALIFA",
+      "url": "https://albra000532.github.io/wd_Alkalifa912/",
+      "description": "متجر رقمي عربي لشحن الألعاب، البطاقات الرقمية، الاشتراكات، وخدمات النمو المشروعة.",
+      "image": "https://albra000532.github.io/wd_Alkalifa912/",
+      "currenciesAccepted": "USD",
+      "paymentAccepted": "Demo checkout",
+      "areaServed": "Worldwide"
+    }
+  </script>
 </head>
-<body class="font-body bg-ink text-slate-200 antialiased">
+<body>
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
 
-<!-- ===== Header ===== -->
-<header id="header" class="fixed top-0 inset-x-0 z-40 border-b border-transparent transition-all duration-300 bg-[#070b16]/60 backdrop-blur-md">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6">
-    <div class="flex items-center justify-between h-[72px]">
-      <a href="#home" class="flex items-center gap-2.5">
-        <span class="w-10 h-10 rounded-xl btn-primary grid place-items-center">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-6 h-6 text-white" stroke-linecap="round" stroke-linejoin="round"><path d="M17.3 6H6.7A4.7 4.7 0 0 0 2.2 10.7l.8 5A2.8 2.8 0 0 0 5.7 19c.6 0 1.2-.4 1.5-.9l.9-1.5h6.8l.9 1.5c.3.5.9.9 1.5.9a2.8 2.8 0 0 0 2.7-3.3l.8-5A4.7 4.7 0 0 0 17.3 6z"/><path d="M7.2 10.2v3M5.7 11.7h3"/><circle cx="15.6" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13" r=".9" fill="currentColor" stroke="none"/></svg>
+  <!-- SVG icon sprite -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" />
+      <path d="M2.5 3.5h2.2l2.4 11.2a2 2 0 0 0 2 1.6h8a2 2 0 0 0 2-1.6L21 7H6" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z" />
+      <path d="M9 12l2 2 4-4" />
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2L4.5 13.5H10L9 22l8.5-11.5H12L13 2z" />
+    </symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 13v-1a8 8 0 0 1 16 0v1" />
+      <path d="M4 13h2a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 6 20H5a2.5 2.5 0 0 1-2.5-2.5v-2A2.5 2.5 0 0 1 5 13z" />
+      <path d="M20 13h-2a1.5 1.5 0 0 0-1.5 1.5v4A1.5 1.5 0 0 0 18 20h1a2.5 2.5 0 0 0 2.5-2.5v-2A2.5 2.5 0 0 0 19 13z" />
+      <path d="M20 19a3 3 0 0 1-3 3h-3" />
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" />
+      <circle cx="7.5" cy="7.5" r="1.3" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6L9 17l-5-5" />
+    </symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9" /><path d="M8.5 12.2l2.4 2.4 4.8-5" />
+    </symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="6" width="20" height="12" rx="4" />
+      <path d="M7 10v4M5 12h4" />
+      <circle cx="16" cy="11" r="1" /><circle cx="18.5" cy="13.5" r="1" />
+    </symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14" rx="3" /><path d="M2 10h20M6 15h4" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9" /><path d="M10 8.5l6 3.5-6 3.5z" />
+    </symbol>
+    <symbol id="i-trending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" />
+    </symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11v2a1 1 0 0 0 1 1h2l5 3.5v-11L6 10H4a1 1 0 0 0-1 1z" />
+      <path d="M14 8.5a5 5 0 0 1 0 7M17 6a9 9 0 0 1 0 12" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" />
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+    </symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.6-3.2 2 2 0 0 1 1.6-3.2H19a3 3 0 0 0 3-3A9 9 0 0 0 12 3z" />
+      <circle cx="7.5" cy="10.5" r="1" /><circle cx="10" cy="7" r="1" /><circle cx="14" cy="7" r="1" /><circle cx="17" cy="10" r="1" />
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+    </symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 8l-9-5-9 5 9 5 9-5z" /><path d="M3 8v8l9 5 9-5V8" /><path d="M12 13v8" />
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9V2h12v7" /><rect x="6" y="14" width="12" height="8" />
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+      <path d="M12 9v4M12 17h.01" />
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </symbol>
+    <symbol id="i-user-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="7" r="4" /><path d="M2 21v-2a4 4 0 0 1 4-4h4" /><path d="M17 8l5 5M22 8l-5 5" />
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" />
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M12 19l-7-7 7-7" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M5 12h14" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /><path d="M10 11v5M14 11v5" />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="3" /><path d="M3 7l9 6 9-6" />
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3z" />
+      <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" />
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="ود الخليفة — الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><span>و</span></span>
+        <span class="brand-text">
+          <strong>ود الخليفة</strong>
+          <small>WAD AL-KHALIFA</small>
         </span>
-        <span class="font-display font-extrabold text-lg leading-none">ود <span class="grad-text">الخليفة</span><small class="block text-[9px] text-slate-400 font-body font-medium tracking-[2px] mt-0.5">GAMES &amp; GROWTH STORE</small></span>
       </a>
-      <nav class="hidden lg:flex items-center gap-8 text-sm text-slate-300">
-        <a href="#home" class="hover:text-fuchsia-300 transition">الرئيسية</a>
-        <a href="#games" class="hover:text-fuchsia-300 transition">شحن الألعاب</a>
-        <a href="#growth" class="hover:text-fuchsia-300 transition">خدمات النمو</a>
-        <a href="#checkout" class="hover:text-fuchsia-300 transition">التحصيل</a>
-        <a href="#faq" class="hover:text-fuchsia-300 transition">الأسئلة الشائعة</a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#home">الرئيسية</a>
+        <a href="#games">شحن الألعاب</a>
+        <a href="#cards">البطاقات</a>
+        <a href="#subscriptions">الاشتراكات</a>
+        <a href="#growth">التسويق</a>
+        <a href="#track">تتبع الطلب</a>
       </nav>
-      <div class="flex items-center gap-2.5">
-        <a href="#checkout" class="relative w-10 h-10 grid place-items-center rounded-xl btn-ghost" id="cartBtn" aria-label="سلة المشتريات">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 8h11.6l1 11.1a1.6 1.6 0 0 1-1.6 1.4H6.8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg>
-          <span id="cartCount" class="absolute -top-1.5 -left-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-fuchsia-500 to-rose-500 text-[10px] font-extrabold grid place-items-center text-white shadow-lg">0</span>
+
+      <div class="header-actions">
+        <button
+          class="icon-btn"
+          id="cartBtn"
+          type="button"
+          aria-label="فتح السلة"
+          aria-controls="cartDrawer"
+          aria-expanded="false"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-cart" /></svg>
+          <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+        </button>
+        <a class="btn btn-gold btn-sm header-cta" href="#games">
+          تسوّق الآن
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
         </a>
-        <a href="#checkout" class="hidden md:inline-flex btn-primary text-white text-sm font-bold rounded-xl px-5 py-2.5">اطلب الآن</a>
-        <button id="menuBtn" class="lg:hidden w-10 h-10 grid place-items-center rounded-xl btn-ghost" aria-label="القائمة">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <button
+          class="icon-btn menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="فتح القائمة"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
         </button>
       </div>
     </div>
-  </div>
-  <div id="mobileMenu" class="lg:hidden border-b border-white/10 bg-[#0a0f1d]/97 backdrop-blur-xl">
-    <div class="px-5 py-4 space-y-1 text-[15px]">
-      <a href="#home" class="mob-link block py-3 border-b border-white/5 hover:text-fuchsia-300">الرئيسية</a>
-      <a href="#games" class="mob-link block py-3 border-b border-white/5 hover:text-fuchsia-300">شحن الألعاب</a>
-      <a href="#growth" class="mob-link block py-3 border-b border-white/5 hover:text-fuchsia-300">خدمات النمو الاجتماعي</a>
-      <a href="#checkout" class="mob-link block py-3 border-b border-white/5 hover:text-fuchsia-300">التحصيل والدفع</a>
-      <a href="#faq" class="mob-link block py-3 hover:text-fuchsia-300">الأسئلة الشائعة</a>
-      <a href="#checkout" class="btn-primary mt-3 flex items-center justify-center text-white font-bold rounded-xl py-3 text-sm">ابدأ الطلب الآن</a>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-label="قائمة الجوال">
+    <div class="container mobile-menu-inner">
+      <a href="#home">الرئيسية</a>
+      <a href="#games">شحن الألعاب</a>
+      <a href="#cards">البطاقات الرقمية</a>
+      <a href="#subscriptions">الاشتراكات</a>
+      <a href="#growth">التسويق والنمو</a>
+      <a href="#track">تتبع الطلب</a>
+      <a class="btn btn-gold btn-block" href="#games">ابدأ التسوق</a>
     </div>
   </div>
-</header>
 
-<main>
-<!-- ===== Hero ===== -->
-<section id="home" class="relative pt-28 sm:pt-36 pb-14 overflow-hidden">
-  <div class="absolute inset-0 bg-grid" style="mask-image:linear-gradient(180deg,#000 40%,transparent 95%);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 95%)"></div>
-  <div class="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-violet-700/25 blur-3xl"></div>
-  <div class="absolute top-40 -left-32 w-96 h-96 rounded-full bg-cyan-500/15 blur-3xl"></div>
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-2 gap-14 items-center">
-    <div>
-      <span class="chip !border-fuchsia-400/40 !bg-fuchsia-500/10 !text-fuchsia-300 !px-3 !py-1.5 !text-xs">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot text-emerald-400"></span>
-        المتجر المتكامل للشحن والاشتراكات والنمو — متجر ود الخليفة يعمل 24/7
-      </span>
-      <h1 class="font-display font-black text-4xl sm:text-5xl xl:text-6xl leading-[1.25] mt-5">
-        اشحن ألعابك وكبّر حسابك<br><span class="grad-text">في متجر ود الخليفة</span>
-      </h1>
-      <p class="text-slate-400 leading-8 mt-5 max-w-xl text-[15px]">
-        أكثر من 2.5 مليون لاعب و15 مليون متابع يثقون بنا في متجر ود الخليفة. شحن فوري لحزم الألعاب واقتناءات التطبيقات،
-        وتسليم متدرج وآمن لمتابعي تيك توك وفيسبوك، وارتفاع المشاهدات واللايكات — كل محصوله رقمية بالكامل وبدون مخاطرة.
-      </p>
-      <div class="flex flex-wrap items-center gap-3 mt-7">
-        <a href="#games" class="btn-primary text-white font-display font-bold rounded-xl px-7 py-3.5 text-[15px] inline-flex items-center gap-2">
-          ابدأ الشحن الآن
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-4.5 h-4.5 w-5 h-5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-        </a>
-        <a href="#growth" class="btn-ghost rounded-xl px-7 py-3.5 text-[15px] font-bold">خدمات النمو الاجتماعي</a>
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="dot"></span> متجر رقمي عربي · تسليم سريع</span>
+            <h1 class="hero-title">
+              مفاتيحك الرقمية،<br />
+              <span class="gold">بأيدٍ</span> <span class="underline">أمينة</span>.
+            </h1>
+            <p class="hero-lead">
+              شحن ألعاب فوري، بطاقات رقمية أصلية، اشتراكات تطبيقات، وخدمات نموّ
+              مشروعة — بأسعار واضحة، دعم عربي، وبيانات تبقى ملكك. لا نطلب كلمة
+              مرور حسابك أبدًا.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#games">
+                <svg class="icon" aria-hidden="true"><use href="#i-gamepad" /></svg>
+                تصفّح المتجر
+              </a>
+              <a class="btn btn-ghost" href="#track">
+                <svg class="icon" aria-hidden="true"><use href="#i-package" /></svg>
+                تتبّع طلبك
+              </a>
+            </div>
+            <ul class="hero-trust" aria-label="مزايا المتجر">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg> دفع محمي</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg> تسليم خلال دقائق</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-headset" /></svg> دعم عربي</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-tag" /></svg> أسعار شفافة</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-glow"></div>
+            <div class="float-chip one">
+              <span class="chip-icon"><svg class="icon"><use href="#i-bolt" /></svg></span>
+              <span><b>تسليم فوري</b><small>أقل من 5 دقائق</small></span>
+            </div>
+            <div class="float-chip two">
+              <span class="chip-icon"><svg class="icon"><use href="#i-shield" /></svg></span>
+              <span><b>دفع آمن</b><small>بياناتك محمية</small></span>
+            </div>
+
+            <div class="receipt">
+              <div class="receipt-head">
+                <div class="receipt-brand">
+                  <span class="brand-mark"><span>و</span></span>
+                  <span>
+                    <b>ود الخليفة</b>
+                    <small>RECEIPT</small>
+                  </span>
+                </div>
+                <span class="receipt-status">
+                  <svg class="icon"><use href="#i-check" /></svg>
+                  تم التسليم
+                </span>
+              </div>
+              <div class="receipt-number">
+                <span>رقم الطلب</span>
+                <b>WK-8X4K2P</b>
+              </div>
+              <div class="receipt-lines">
+                <div class="receipt-line">
+                  <span>ببجي موبايل — 660 UC <span class="qty">×1</span></span>
+                  <b>$8.99</b>
+                </div>
+                <div class="receipt-line">
+                  <span>بطاقة Google Play <span class="qty">$25</span></span>
+                  <b>$24.99</b>
+                </div>
+                <div class="receipt-line">
+                  <span>شاهد VIP <span class="qty">شهر</span></span>
+                  <b>$5.99</b>
+                </div>
+              </div>
+              <div class="receipt-total">
+                <span>الإجمالي المدفوع</span>
+                <b>$39.97</b>
+              </div>
+              <div class="receipt-foot">
+                شكرًا لثقتك — تم إرسال الأكواد إلى بريدك.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-band reveal" style="margin-top: 48px">
+          <div class="stat"><b><span class="count" data-count="12" data-suffix="K+">0</span></b><span>عميل سعيد</span></div>
+          <div class="stat"><b><span class="count" data-count="4.9" data-decimals="1" data-suffix="/5">0</span></b><span>تقييم الخدمة</span></div>
+          <div class="stat"><b><span class="count" data-count="30" data-suffix="+">0</span></b><span>لعبة وتطبيق</span></div>
+          <div class="stat"><b><span class="count" data-count="99.2" data-decimals="1" data-suffix="%">0</span></b><span>تسليم ناجح</span></div>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-[13px] text-slate-400">
-        <span class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-emerald-400" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg> دفع آمن 100%</span>
-        <span class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-cyan-400" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> تسليم فوري أو خلال 24 ساعة</span>
-        <span class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-fuchsia-400" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-4.3-7.7"/><path d="M12 8v4l2.5 2.5"/></svg> دعم عربي على مدار الساعة</span>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-9">
-        <div class="card p-4 text-center"><p class="font-display font-extrabold text-xl sm:text-2xl grad-text ltr num" data-count="2.5" data-dec="1" data-suffix="M+">0</p><p class="text-[11px] text-slate-400 mt-1">عميل سعيد</p></div>
-        <div class="card p-4 text-center"><p class="font-display font-extrabold text-xl sm:text-2xl grad-text ltr num" data-count="15" data-suffix="M+">0</p><p class="text-[11px] text-slate-400 mt-1">متابع تم زيادته</p></div>
-        <div class="card p-4 text-center"><p class="font-display font-extrabold text-xl sm:text-2xl grad-text ltr num" data-count="450" data-suffix="K+">0</p><p class="text-[11px] text-slate-400 mt-1">شحنة ناجحة</p></div>
-        <div class="card p-4 text-center"><p class="font-display font-extrabold text-xl sm:text-2xl grad-text ltr num" data-count="98" data-suffix="%">0</p><p class="text-[11px] text-slate-400 mt-1">نسبة رضا المتجر</p></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>PUBG Mobile</span><span>Free Fire</span><span>Genshin Impact</span><span>Valorant</span>
+        <span>Call of Duty Mobile</span><span>Roblox</span><span>Google Play</span><span>PlayStation</span>
+        <span>Xbox</span><span>Steam</span><span>Spotify</span><span>Shahid VIP</span><span>Canva Pro</span>
+        <span>PUBG Mobile</span><span>Free Fire</span><span>Genshin Impact</span><span>Valorant</span>
+        <span>Call of Duty Mobile</span><span>Roblox</span><span>Google Play</span><span>PlayStation</span>
+        <span>Xbox</span><span>Steam</span><span>Spotify</span><span>Shahid VIP</span><span>Canva Pro</span>
       </div>
     </div>
 
-    <!-- Hero visual -->
-    <div class="relative mx-auto w-[290px] sm:w-[325px] lg:mt-6">
-      <div class="absolute -inset-10 bg-gradient-to-tr from-violet-600/40 via-fuchsia-600/20 to-cyan-500/30 blur-3xl rounded-full"></div>
-      <div class="absolute inset-x-6 -top-8 h-full rounded-[2.2rem] bg-gradient-to-br from-cyan-500/25 to-fuchsia-600/25 border border-white/10 rotate-6"></div>
-      <div class="relative rounded-[2.4rem] border border-white/15 bg-[#0b1120] p-2.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,.85)]">
-        <div class="relative rounded-[1.9rem] overflow-hidden bg-gradient-to-b from-indigo-700 via-violet-700 to-fuchsia-700">
-          <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-24 h-5 bg-black/70 rounded-full z-20"></div>
-          <div class="flex justify-between items-center px-6 pt-3 text-[10px] text-white/80 relative z-10 font-bold">
-            <span class="ltr">9:41</span>
-            <span class="flex items-center gap-1.5">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="w-3 h-3"><path d="M4 16h3v4H4zM9 12h3v8H9zM14 8h3v12h-3zM19 4h2v16h-2z"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><rect x="2.5" y="8" width="17" height="9" rx="2"/><path d="M22 11v3" stroke-linecap="round"/><rect x="5" y="10.5" width="9" height="4" rx="1" fill="currentColor" stroke="none"/></svg>
+    <!-- =========================== FEATURES ========================= -->
+    <section class="section-tight" id="features">
+      <div class="container">
+        <div class="features-grid">
+          <article class="feature reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+            <h3>شراء محمي</h3>
+            <p>لا نطلب كلمة مرور اللعبة أو رموز التحقق. بيانات التسليم فقط، وتشفير كامل للرابط.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg></span>
+            <h3>تسليم سريع</h3>
+            <p>أكواد البطاقات والاشتراكات تصلك فورًا، وشحن الألعاب يُنفّذ خلال دقائق من تأكيد الدفع.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag" /></svg></span>
+            <h3>سعر واضح</h3>
+            <p>تعرف الإجمالي والرسوم قبل الدفع. لا مفاجآت ولا رسوم مخفية، والعملة بالدولار الأمريكي.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-headset" /></svg></span>
+            <h3>دعم عربي</h3>
+            <p>فريق يفهمك ويجيبك بالعربية. نرافقك من اختيار الباقة حتى استلام الكود.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= GAMES ========================== -->
+    <section class="section" id="games">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> شحن فوري بالـ UID</span>
+            <h2 class="section-title">شحن <span class="accent">الألعاب</span></h2>
+            <p class="section-sub">
+              اختر لعبتك وباقتك، وأدخل معرّف اللاعب فقط. لا كلمات مرور، لا رموز
+              تحقق — شحن مباشر على حسابك.
+            </p>
+          </div>
+          <a class="section-link" href="#checkout">
+            عرض السلة
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+          </a>
+        </div>
+
+        <div class="filters" role="group" aria-label="تصفية الألعاب">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">كل الألعاب</button>
+          <button class="filter" type="button" data-filter="pubg" aria-pressed="false">ببجي موبايل</button>
+          <button class="filter" type="button" data-filter="freefire" aria-pressed="false">فري فاير</button>
+          <button class="filter" type="button" data-filter="genshin" aria-pressed="false">جينشين</button>
+          <button class="filter" type="button" data-filter="valorant" aria-pressed="false">فالورانت</button>
+          <button class="filter" type="button" data-filter="codm" aria-pressed="false">كول أوف ديوتي</button>
+          <button class="filter" type="button" data-filter="roblox" aria-pressed="false">روبلوكس</button>
+        </div>
+
+        <div class="products-grid" id="gamesGrid">
+          <article class="product-card reveal" data-game="pubg">
+            <div class="product-art art-pubg">
+              <span class="art-logo">PUBG<small>MOBILE</small></span>
+              <span class="art-badge hot">الأكثر مبيعًا</span>
+            </div>
+            <div class="product-body">
+              <h3>شدات ببجي موبايل</h3>
+              <p class="desc">شحن UC مباشر عبر معرّف اللاعب — جميع المناطق.</p>
+              <div class="product-tags">
+                <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg> فوري</span>
+                <span class="tag">جميع المناطق</span>
+              </div>
+              <div class="packages">
+                <button class="pkg" type="button" data-add="pubg-60" data-name="ببجي موبايل — 60 UC" data-price="99" data-kind="game"><span>60 UC</span><bdi>$0.99</bdi></button>
+                <button class="pkg" type="button" data-add="pubg-325" data-name="ببجي موبايل — 325 UC" data-price="449" data-kind="game"><span>325 UC</span><bdi>$4.49</bdi></button>
+                <button class="pkg" type="button" data-add="pubg-660" data-name="ببجي موبايل — 660 UC" data-price="899" data-kind="game"><span>660 UC</span><bdi>$8.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-game="freefire">
+            <div class="product-art art-freefire">
+              <span class="art-logo">FREE<small>FIRE</small></span>
+              <span class="art-badge">خصم 10%</span>
+            </div>
+            <div class="product-body">
+              <h3>جواهر فري فاير</h3>
+              <p class="desc">شحن جواهر لحسابك عبر الـ UID — تفعيل سريع.</p>
+              <div class="product-tags">
+                <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg> فوري</span>
+                <span class="tag">عالمي</span>
+              </div>
+              <div class="packages">
+                <button class="pkg" type="button" data-add="ff-100" data-name="فري فاير — 100 جوهرة" data-price="99" data-kind="game"><span>100 جوهرة</span><bdi>$0.99</bdi></button>
+                <button class="pkg" type="button" data-add="ff-530" data-name="فري فاير — 530 جوهرة" data-price="469" data-kind="game"><span>530 جوهرة</span><bdi>$4.69</bdi></button>
+                <button class="pkg" type="button" data-add="ff-1080" data-name="فري فاير — 1080 جوهرة" data-price="919" data-kind="game"><span>1080 جوهرة</span><bdi>$9.19</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-game="genshin">
+            <div class="product-art art-genshin">
+              <span class="art-logo">GENSHIN<small>IMPACT</small></span>
+              <span class="art-badge hot">جديد</span>
+            </div>
+            <div class="product-body">
+              <h3>كريستال جينشين إمباكت</h3>
+              <p class="desc">شحن Genesis Crystals لحسابك عبر UID.</p>
+              <div class="product-tags">
+                <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg> فوري</span>
+                <span class="tag">سيرفر آسيا وأوروبا</span>
+              </div>
+              <div class="packages">
+                <button class="pkg" type="button" data-add="gi-60" data-name="جينشين — 60 كريستال" data-price="99" data-kind="game"><span>60</span><bdi>$0.99</bdi></button>
+                <button class="pkg" type="button" data-add="gi-330" data-name="جينشين — 330 كريستال" data-price="499" data-kind="game"><span>330</span><bdi>$4.99</bdi></button>
+                <button class="pkg" type="button" data-add="gi-1090" data-name="جينشين — 1090 كريستال" data-price="1499" data-kind="game"><span>1090</span><bdi>$14.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-game="valorant">
+            <div class="product-art art-valorant">
+              <span class="art-logo">VALORANT<small>VP</small></span>
+              <span class="art-badge">تسليم فوري</span>
+            </div>
+            <div class="product-body">
+              <h3>نقاط فالورانت</h3>
+              <p class="desc">شحن VP عبر Riot ID — يُطلب الاسم وTag.</p>
+              <div class="product-tags">
+                <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg> فوري</span>
+                <span class="tag">Riot ID</span>
+              </div>
+              <div class="packages">
+                <button class="pkg" type="button" data-add="vl-475" data-name="فالورانت — 475 VP" data-price="499" data-kind="game"><span>475 VP</span><bdi>$4.99</bdi></button>
+                <button class="pkg" type="button" data-add="vl-1000" data-name="فالورانت — 1000 VP" data-price="999" data-kind="game"><span>1000 VP</span><bdi>$9.99</bdi></button>
+                <button class="pkg" type="button" data-add="vl-2050" data-name="فالورانت — 2050 VP" data-price="1999" data-kind="game"><span>2050 VP</span><bdi>$19.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-game="codm">
+            <div class="product-art art-codm">
+              <span class="art-logo">CALL OF DUTY<small>MOBILE</small></span>
+              <span class="art-badge">عالمي</span>
+            </div>
+            <div class="product-body">
+              <h3>نقاط كول أوف ديوتي موبايل</h3>
+              <p class="desc">شحن CP مباشر بالـ UID — جميع السيرفرات.</p>
+              <div class="product-tags">
+                <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg> فوري</span>
+                <span class="tag">CP</span>
+              </div>
+              <div class="packages">
+                <button class="pkg" type="button" data-add="cod-80" data-name="كول أوف ديوتي — 80 CP" data-price="99" data-kind="game"><span>80 CP</span><bdi>$0.99</bdi></button>
+                <button class="pkg" type="button" data-add="cod-420" data-name="كول أوف ديوتي — 420 CP" data-price="499" data-kind="game"><span>420 CP</span><bdi>$4.99</bdi></button>
+                <button class="pkg" type="button" data-add="cod-880" data-name="كول أوف ديوتي — 880 CP" data-price="999" data-kind="game"><span>880 CP</span><bdi>$9.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-game="roblox">
+            <div class="product-art art-roblox">
+              <span class="art-logo">ROBLOX<small>ROBUX</small></span>
+              <span class="art-badge">الأكثر شعبية</span>
+            </div>
+            <div class="product-body">
+              <h3>روبوكس روبلوكس</h3>
+              <p class="desc">شحن Robux عبر اسم المستخدم — بدون كلمة مرور.</p>
+              <div class="product-tags">
+                <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg> فوري</span>
+                <span class="tag">اسم المستخدم</span>
+              </div>
+              <div class="packages">
+                <button class="pkg" type="button" data-add="rb-400" data-name="روبلوكس — 400 Robux" data-price="499" data-kind="game"><span>400</span><bdi>$4.99</bdi></button>
+                <button class="pkg" type="button" data-add="rb-800" data-name="روبلوكس — 800 Robux" data-price="999" data-kind="game"><span>800</span><bdi>$9.99</bdi></button>
+                <button class="pkg" type="button" data-add="rb-1700" data-name="روبلوكس — 1700 Robux" data-price="1999" data-kind="game"><span>1700</span><bdi>$19.99</bdi></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CARDS ========================== -->
+    <section class="section section-alt" id="cards">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> بطاقات رسمية</span>
+            <h2 class="section-title">البطاقات <span class="accent">الرقمية</span></h2>
+            <p class="section-sub">
+              بطاقات متاجر وألعاب تصلك ككود رقمي بعد الدفع مباشرة. اختر القيمة
+              والمنطقة، واستلم الكود في إيصالك.
+            </p>
+          </div>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-card reveal">
+            <div class="product-art art-google">
+              <span class="art-logo">Google Play<small>GIFT CARD</small></span>
+              <span class="art-badge">US</span>
+            </div>
+            <div class="product-body">
+              <h3>بطاقة Google Play</h3>
+              <p class="desc">متجر Google Play — تطبيقات، ألعاب، وأكثر.</p>
+              <div class="product-tags"><span class="tag">منطقة US</span><span class="tag">كود رقمي</span></div>
+              <div class="packages">
+                <button class="pkg" type="button" data-add="gp-10" data-name="بطاقة Google Play — $10" data-price="999" data-kind="digital"><span>$10</span><bdi>$9.99</bdi></button>
+                <button class="pkg" type="button" data-add="gp-25" data-name="بطاقة Google Play — $25" data-price="2499" data-kind="digital"><span>$25</span><bdi>$24.99</bdi></button>
+                <button class="pkg" type="button" data-add="gp-50" data-name="بطاقة Google Play — $50" data-price="4999" data-kind="digital"><span>$50</span><bdi>$49.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-art art-apple">
+              <span class="art-logo">App Store<small>&amp; iTunes</small></span>
+              <span class="art-badge">US</span>
+            </div>
+            <div class="product-body">
+              <h3>بطاقة App Store &amp; iTunes</h3>
+              <p class="desc">لشراء التطبيقات والألعاب والمحتوى الرقمي.</p>
+              <div class="product-tags"><span class="tag">منطقة US</span><span class="tag">كود رقمي</span></div>
+              <div class="packages two">
+                <button class="pkg" type="button" data-add="ap-10" data-name="بطاقة App Store — $10" data-price="999" data-kind="digital"><span>$10</span><bdi>$9.99</bdi></button>
+                <button class="pkg" type="button" data-add="ap-25" data-name="بطاقة App Store — $25" data-price="2499" data-kind="digital"><span>$25</span><bdi>$24.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-art art-playstation">
+              <span class="art-logo">PlayStation<small>STORE</small></span>
+              <span class="art-badge">US</span>
+            </div>
+            <div class="product-body">
+              <h3>بطاقة PlayStation Store</h3>
+              <p class="desc">شحن محفظة PSN لشراء الألعاب والإضافات.</p>
+              <div class="product-tags"><span class="tag">منطقة US</span><span class="tag">كود رقمي</span></div>
+              <div class="packages">
+                <button class="pkg" type="button" data-add="ps-10" data-name="بطاقة PlayStation — $10" data-price="999" data-kind="digital"><span>$10</span><bdi>$9.99</bdi></button>
+                <button class="pkg" type="button" data-add="ps-25" data-name="بطاقة PlayStation — $25" data-price="2499" data-kind="digital"><span>$25</span><bdi>$24.99</bdi></button>
+                <button class="pkg" type="button" data-add="ps-50" data-name="بطاقة PlayStation — $50" data-price="4999" data-kind="digital"><span>$50</span><bdi>$49.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-art art-xbox">
+              <span class="art-logo">Xbox<small>GIFT CARD</small></span>
+              <span class="art-badge">US</span>
+            </div>
+            <div class="product-body">
+              <h3>بطاقة Xbox Gift Card</h3>
+              <p class="desc">شحن حساب Xbox لشراء الألعاب والاشتراكات.</p>
+              <div class="product-tags"><span class="tag">منطقة US</span><span class="tag">كود رقمي</span></div>
+              <div class="packages two">
+                <button class="pkg" type="button" data-add="xb-10" data-name="بطاقة Xbox — $10" data-price="999" data-kind="digital"><span>$10</span><bdi>$9.99</bdi></button>
+                <button class="pkg" type="button" data-add="xb-25" data-name="بطاقة Xbox — $25" data-price="2499" data-kind="digital"><span>$25</span><bdi>$24.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-art art-steam">
+              <span class="art-logo">Steam<small>WALLET</small></span>
+              <span class="art-badge">US</span>
+            </div>
+            <div class="product-body">
+              <h3>بطاقة Steam Wallet</h3>
+              <p class="desc">شحن محفظة Steam لشراء الألعاب والإضافات.</p>
+              <div class="product-tags"><span class="tag">منطقة US</span><span class="tag">كود رقمي</span></div>
+              <div class="packages">
+                <button class="pkg" type="button" data-add="st-5" data-name="بطاقة Steam — $5" data-price="549" data-kind="digital"><span>$5</span><bdi>$5.49</bdi></button>
+                <button class="pkg" type="button" data-add="st-10" data-name="بطاقة Steam — $10" data-price="1049" data-kind="digital"><span>$10</span><bdi>$10.49</bdi></button>
+                <button class="pkg" type="button" data-add="st-20" data-name="بطاقة Steam — $20" data-price="2049" data-kind="digital"><span>$20</span><bdi>$20.49</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-art art-razer">
+              <span class="art-logo">Razer Gold<small>PIN</small></span>
+              <span class="art-badge">عالمي</span>
+            </div>
+            <div class="product-body">
+              <h3>بطاقة Razer Gold</h3>
+              <p class="desc">محفظة Razer Gold للألعاب والخدمات الرقمية.</p>
+              <div class="product-tags"><span class="tag">عالمي</span><span class="tag">كود رقمي</span></div>
+              <div class="packages two">
+                <button class="pkg" type="button" data-add="rz-10" data-name="بطاقة Razer Gold — $10" data-price="1049" data-kind="digital"><span>$10</span><bdi>$10.49</bdi></button>
+                <button class="pkg" type="button" data-add="rz-20" data-name="بطاقة Razer Gold — $20" data-price="2049" data-kind="digital"><span>$20</span><bdi>$20.49</bdi></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= SUBSCRIPTIONS ====================== -->
+    <section class="section" id="subscriptions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> اشتراكات على حسابك</span>
+            <h2 class="section-title">الاشتراكات <span class="accent">والتطبيقات</span></h2>
+            <p class="section-sub">
+              اشتراكات مختارة تُفعّل على حسابك بعد المراجعة، بدون مشاركة كلمة
+              المرور. اختر المدة المناسبة.
+            </p>
+          </div>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-card reveal">
+            <div class="product-art art-shahid">
+              <span class="art-logo">Shahid<small>VIP</small></span>
+              <span class="art-badge hot">الأكثر طلبًا</span>
+            </div>
+            <div class="product-body">
+              <h3>شاهد VIP</h3>
+              <p class="desc">مسلسلات وأفلام عربية حصرية — تفعيل على حسابك.</p>
+              <div class="product-tags"><span class="tag">على حسابك</span><span class="tag">تفعيل سريع</span></div>
+              <div class="packages two">
+                <button class="pkg" type="button" data-add="sh-1" data-name="شاهد VIP — شهر" data-price="599" data-kind="subscription"><span>شهر</span><bdi>$5.99</bdi></button>
+                <button class="pkg" type="button" data-add="sh-3" data-name="شاهد VIP — 3 أشهر" data-price="1599" data-kind="subscription"><span>3 أشهر</span><bdi>$15.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-art art-spotify">
+              <span class="art-logo">Spotify<small>PREMIUM</small></span>
+              <span class="art-badge">موسيقى</span>
+            </div>
+            <div class="product-body">
+              <h3>Spotify Premium</h3>
+              <p class="desc">استماع بلا إعلانات وتحميل غير محدود.</p>
+              <div class="product-tags"><span class="tag">فردي</span><span class="tag">على حسابك</span></div>
+              <div class="packages two">
+                <button class="pkg" type="button" data-add="sp-1" data-name="Spotify Premium — شهر" data-price="499" data-kind="subscription"><span>شهر</span><bdi>$4.99</bdi></button>
+                <button class="pkg" type="button" data-add="sp-3" data-name="Spotify Premium — 3 أشهر" data-price="1399" data-kind="subscription"><span>3 أشهر</span><bdi>$13.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-art art-youtube">
+              <span class="art-logo">YouTube<small>PREMIUM</small></span>
+              <span class="art-badge">فيديو</span>
+            </div>
+            <div class="product-body">
+              <h3>YouTube Premium</h3>
+              <p class="desc">مشاهدة بلا إعلانات مع YouTube Music.</p>
+              <div class="product-tags"><span class="tag">فردي</span><span class="tag">على حسابك</span></div>
+              <div class="packages two">
+                <button class="pkg" type="button" data-add="yt-1" data-name="YouTube Premium — شهر" data-price="699" data-kind="subscription"><span>شهر</span><bdi>$6.99</bdi></button>
+                <button class="pkg" type="button" data-add="yt-3" data-name="YouTube Premium — 3 أشهر" data-price="1999" data-kind="subscription"><span>3 أشهر</span><bdi>$19.99</bdi></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="product-art art-canva">
+              <span class="art-logo">Canva<small>PRO</small></span>
+              <span class="art-badge">تصميم</span>
+            </div>
+            <div class="product-body">
+              <h3>Canva Pro</h3>
+              <p class="desc">قوالب وخطوط ومزايا احترافية للتصميم.</p>
+              <div class="product-tags"><span class="tag">على حسابك</span><span class="tag">تفعيل سريع</span></div>
+              <div class="packages two">
+                <button class="pkg" type="button" data-add="cv-1" data-name="Canva Pro — شهر" data-price="499" data-kind="subscription"><span>شهر</span><bdi>$4.99</bdi></button>
+                <button class="pkg" type="button" data-add="cv-12" data-name="Canva Pro — سنة" data-price="3999" data-kind="subscription"><span>سنة</span><bdi>$39.99</bdi></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ GROWTH ========================== -->
+    <section class="section section-alt" id="growth">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> نموّ حقيقي فقط</span>
+            <h2 class="section-title">التسويق <span class="accent">والنموّ</span></h2>
+            <p class="section-sub">
+              خدمات تسويق مشروعة تعتمد على المحتوى والإعلانات الممولة وفق سياسات
+              المنصات. لا نبيع متابعين أو مشاهدات أو تفاعلًا وهميًا.
+            </p>
+          </div>
+        </div>
+
+        <div class="growth-wrap">
+          <aside class="growth-note reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-trending" /></svg></span>
+            <h3>نبني حضورًا يبقى</h3>
+            <p>
+              نبدأ بفهم مشروعك وجمهورك، ثم نضع خطة محتوى وإعلانات قابلة للقياس.
+              كل تقرير يوضح ما دُفع وما تحقق، بدون أرقام مضخّمة.
+            </p>
+            <div class="no-fake">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>
+              <span>
+                <b>لا نبيع متابعين أو لايكات أو مشاهدات وهمية.</b><br />
+                أي خدمة تخالف سياسات المنصات لا نقدمها، حفاظًا على حسابك وسمعتك.
+              </span>
+            </div>
+          </aside>
+
+          <div class="services">
+            <article class="service reveal">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-megaphone" /></svg></span>
+              <div class="service-main">
+                <h3>إدارة حملات إعلانية</h3>
+                <p>Meta وTikTok وGoogle — استهداف دقيق ومتابعة يومية.</p>
+              </div>
+              <div class="service-side">
+                <span class="service-price">$49<small>تبدأ من</small></span>
+                <button class="btn btn-ghost btn-sm" type="button" data-add="sv-ads" data-name="خدمة — إدارة حملات إعلانية" data-price="4900" data-kind="service">أضف</button>
+              </div>
+            </article>
+
+            <article class="service reveal">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg></span>
+              <div class="service-main">
+                <h3>تحسين محركات البحث (SEO)</h3>
+                <p>تحليل الكلمات، تحسين الصفحات، وبناء محتوى مفيد.</p>
+              </div>
+              <div class="service-side">
+                <span class="service-price">$79<small>تبدأ من</small></span>
+                <button class="btn btn-ghost btn-sm" type="button" data-add="sv-seo" data-name="خدمة — تحسين محركات البحث" data-price="7900" data-kind="service">أضف</button>
+              </div>
+            </article>
+
+            <article class="service reveal">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg></span>
+              <div class="service-main">
+                <h3>إدارة المحتوى والمنصات</h3>
+                <p>خطة نشر، كتابة، وتصميم منشورات بهوية موحدة.</p>
+              </div>
+              <div class="service-side">
+                <span class="service-price">$59<small>تبدأ من</small></span>
+                <button class="btn btn-ghost btn-sm" type="button" data-add="sv-content" data-name="خدمة — إدارة المحتوى" data-price="5900" data-kind="service">أضف</button>
+              </div>
+            </article>
+
+            <article class="service reveal">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-palette" /></svg></span>
+              <div class="service-main">
+                <h3>هوية بصرية وتصميم</h3>
+                <p>شعار، ألوان، وقوالب جاهزة لعلامة متسقة.</p>
+              </div>
+              <div class="service-side">
+                <span class="service-price">$39<small>تبدأ من</small></span>
+                <button class="btn btn-ghost btn-sm" type="button" data-add="sv-brand" data-name="خدمة — هوية بصرية" data-price="3900" data-kind="service">أضف</button>
+              </div>
+            </article>
+
+            <article class="service reveal">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg></span>
+              <div class="service-main">
+                <h3>تحليل أداء وتقارير</h3>
+                <p>مؤشرات واضحة وقرارات مبنية على بيانات حقيقية.</p>
+              </div>
+              <div class="service-side">
+                <span class="service-price">$25<small>تبدأ من</small></span>
+                <button class="btn btn-ghost btn-sm" type="button" data-add="sv-report" data-name="خدمة — تحليل أداء وتقارير" data-price="2500" data-kind="service">أضف</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== HOW IT WORKS ===================== -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> أربع خطوات</span>
+            <h2 class="section-title">كيف <span class="accent">يعمل؟</span></h2>
+            <p class="section-sub">
+              من الاختيار إلى التسليم — تجربة واضحة بدون خطوات مخفية.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-number">01</span>
+            <h3>اختر ما تحتاجه</h3>
+            <p>لعبة، بطاقة، اشتراك، أو خدمة نمو — أضف الباقة إلى السلة.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-number">02</span>
+            <h3>أدخل بيانات التسليم</h3>
+            <p>معرّف اللاعب أو بريدك فقط. لا نطلب كلمة المرور أو رمز التحقق.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-number">03</span>
+            <h3>راجع وادفع</h3>
+            <p>ترى الإجمالي والرسوم قبل التأكيد، ثم تدفع بأمان.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-number">04</span>
+            <h3>استلم وتابع</h3>
+            <p>كود البطاقة فورًا، وشحن اللعبة خلال دقائق، مع متابعة الحالة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== CHECKOUT ========================= -->
+    <section class="section section-alt" id="checkout">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> سلة وإتمام الطلب</span>
+            <h2 class="section-title">إتمام <span class="accent">الطلب</span></h2>
+            <p class="section-sub">
+              راجع عناصر سلتك، أدخل بيانات التسليم، ثم أكّد الطلب. هذه نسخة عرض
+              ثابتة: لا تُخصم أموال ولا تُرسل بيانات لأي جهة.
+            </p>
+          </div>
+        </div>
+
+        <div class="demo-banner" role="note">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>
+          <span>
+            <b>نسخة عرض تجريبية على GitHub Pages.</b> لا يوجد دفع حقيقي، والطلبات
+            تُحفظ في متصفحك فقط (localStorage) لتجربة التتبع. لا تُدخل بيانات
+            بطاقة أو كلمة مرور أو أي معلومات حساسة.
+          </span>
+        </div>
+
+        <div class="checkout-grid">
+          <div style="display: grid; gap: 18px">
+            <section class="panel" aria-labelledby="cart-title">
+              <div class="panel-head">
+                <h3 id="cart-title">عناصر السلة</h3>
+                <span id="cartItemsLabel">0 عنصر</span>
+              </div>
+              <div class="panel-body">
+                <div class="cart-lines" id="checkoutLines"></div>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="form-title">
+              <div class="panel-head">
+                <h3 id="form-title">بيانات التسليم</h3>
+                <span>مطلوب الحقول المعلّمة بـ *</span>
+              </div>
+              <div class="panel-body">
+                <form id="checkoutForm" novalidate>
+                  <div class="form-grid">
+                    <div class="field full">
+                      <label for="email">البريد الإلكتروني <span class="req">*</span></label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        class="ltr"
+                        inputmode="email"
+                        autocomplete="email"
+                        placeholder="you@example.com"
+                        maxlength="254"
+                        required
+                      />
+                      <span class="field-hint">نستخدمه لربط الطلب والتتبع فقط.</span>
+                      <span class="field-error" id="emailError">أدخل بريدًا إلكترونيًا صالحًا.</span>
+                    </div>
+
+                    <div class="field full" id="gameFields" hidden>
+                      <label for="playerId">معرّف اللاعب / UID <span class="req">*</span></label>
+                      <input
+                        id="playerId"
+                        name="playerId"
+                        type="text"
+                        class="ltr"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="مثال: 5123456789"
+                        maxlength="64"
+                      />
+                      <span class="field-hint">لا نطلب كلمة المرور أو رمز التحقق — المعرف العام فقط.</span>
+                      <span class="field-error" id="playerIdError">أدخل معرّف اللاعب لشحن الألعاب.</span>
+                    </div>
+
+                    <div class="field full" id="serverField" hidden>
+                      <label for="server">السيرفر / المنطقة (اختياري)</label>
+                      <input
+                        id="server"
+                        name="server"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="مثال: Asia، Europe، أو عالمي"
+                        maxlength="60"
+                      />
+                    </div>
+
+                    <div class="field full" id="growthFields" hidden>
+                      <label for="projectName">اسم المشروع / العلامة <span class="req">*</span></label>
+                      <input
+                        id="projectName"
+                        name="projectName"
+                        type="text"
+                        autocomplete="organization"
+                        placeholder="اسم مشروعك أو علامتك"
+                        maxlength="120"
+                      />
+                      <span class="field-error" id="projectNameError">أدخل اسم المشروع لخدمات التسويق.</span>
+                    </div>
+
+                    <div class="field full" id="growthLinkField" hidden>
+                      <label for="projectLink">رابط الحساب أو الموقع (اختياري)</label>
+                      <input
+                        id="projectLink"
+                        name="projectLink"
+                        type="url"
+                        class="ltr"
+                        inputmode="url"
+                        autocomplete="url"
+                        placeholder="https://example.com"
+                        maxlength="200"
+                      />
+                    </div>
+
+                    <div class="field full">
+                      <label for="note">ملاحظة اختيارية</label>
+                      <textarea
+                        id="note"
+                        name="note"
+                        placeholder="أي تفاصيل تساعدنا (بدون بيانات حساسة)."
+                        maxlength="500"
+                      ></textarea>
+                      <span class="field-hint"><span id="noteCount">0</span>/500</span>
+                    </div>
+                  </div>
+
+                  <div class="terms-row">
+                    <input id="terms" name="terms" type="checkbox" required />
+                    <label for="terms">
+                      أوافق على
+                      <button type="button" data-policy="terms">شروط الاستخدام</button>
+                      و
+                      <button type="button" data-policy="refund">سياسة الاسترداد</button>
+                      ، وأُقرّ بصحة بيانات التسليم، وأعلم أن هذا طلب تجريبي.
+                    </label>
+                  </div>
+
+                  <div class="form-note">
+                    <svg class="icon" aria-hidden="true"><use href="#i-user-x" /></svg>
+                    <span>
+                      لن يطلب منك فريق الدعم كلمة المرور أو رمز التحقق أبدًا. لا
+                      ترسل أي بيانات حساسة في الملاحظة.
+                    </span>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+
+          <aside class="panel summary-box" aria-labelledby="summary-title">
+            <div class="panel-head">
+              <h3 id="summary-title">ملخص الطلب</h3>
+              <span>USD</span>
+            </div>
+            <div class="summary-rows">
+              <div class="summary-row"><span>المجموع الفرعي</span><bdi id="sumSubtotal">$0.00</bdi></div>
+              <div class="summary-row"><span>رسوم المعالجة</span><bdi id="sumFee">$0.00</bdi></div>
+              <div class="summary-row"><span>الضريبة</span><span style="font-size: 0.7rem; color: var(--muted-2)">لا توجد ضريبة مضافة</span></div>
+              <div class="summary-row total"><span>الإجمالي</span><bdi id="sumTotal">$0.00</bdi></div>
+            </div>
+            <div class="summary-cta">
+              <button class="btn btn-gold btn-block" id="placeOrderBtn" type="submit" form="checkoutForm" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+                تأكيد الطلب (تجريبي)
+              </button>
+              <p>
+                بالضغط على التأكيد تُنشأ نسخة تجريبية من الطلب محليًا، دون أي
+                عملية دفع حقيقية.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= TRACK ========================== -->
+    <section class="section" id="track">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> متابعة آمنة</span>
+            <h2 class="section-title">تتبّع <span class="accent">طلبك</span></h2>
+            <p class="section-sub">
+              أدخل رقم الطلب والبريد نفسه. تُحفظ الطلبات التجريبية في هذا
+              المتصفح فقط، لذا استخدم نفس الجهاز الذي أنشأت عليه الطلب.
+            </p>
+          </div>
+        </div>
+
+        <div class="track-grid">
+          <section class="panel" aria-labelledby="track-form-title">
+            <div class="panel-head">
+              <h3 id="track-form-title">بيانات الطلب</h3>
+            </div>
+            <div class="panel-body">
+              <form id="trackForm" novalidate>
+                <div class="field">
+                  <label for="trackNumber">رقم الطلب</label>
+                  <input
+                    id="trackNumber"
+                    name="trackNumber"
+                    type="text"
+                    class="ltr"
+                    autocomplete="off"
+                    placeholder="WK-XXXXXX"
+                    maxlength="20"
+                  />
+                </div>
+                <div class="field" style="margin-top: 12px">
+                  <label for="trackEmail">البريد المستخدم عند الطلب</label>
+                  <input
+                    id="trackEmail"
+                    name="trackEmail"
+                    type="email"
+                    class="ltr"
+                    inputmode="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    maxlength="254"
+                  />
+                </div>
+                <button class="btn btn-emerald btn-block" type="submit" style="margin-top: 16px">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+                  عرض حالة الطلب
+                </button>
+                <p class="field-hint" style="margin-top: 10px">
+                  لأسباب الخصوصية، لا تُعرض أكواد التسليم هنا؛ افتح الإيصال من
+                  نتيجة البحث.
+                </p>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel track-result" id="trackResult" aria-live="polite" aria-labelledby="track-result-title">
+            <div class="panel-head">
+              <h3 id="track-result-title">حالة الطلب</h3>
+            </div>
+            <div class="panel-body">
+              <div class="track-placeholder">
+                <svg class="icon" aria-hidden="true"><use href="#i-package" /></svg>
+                <b>لا يوجد طلب معروض بعد</b>
+                <p>أدخل رقم الطلب والبريد لعرض آخر تحديثات طلبك.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= FAQ ============================ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="faq-grid">
+          <aside class="faq-aside">
+            <span class="eyebrow"><span class="dot"></span> إجابات سريعة</span>
+            <h2 class="section-title">الأسئلة <span class="accent">الشائعة</span></h2>
+            <p class="section-sub">
+              لم تجد إجابتك؟ راسلنا على بريد الدعم التجريبي أدناه وسنوضح لك.
+            </p>
+          </aside>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                هل الدفع حقيقي في هذه النسخة؟
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+              </summary>
+              <p>
+                لا. هذه نسخة عرض ثابتة منشورة على GitHub Pages. زر التأكيد ينشئ
+                طلبًا تجريبيًا محليًا فقط، ولا يتصل بأي بوابة دفع ولا يخصم أي مبلغ.
+                النظام الكامل بدفع حقيقي يحتاج خادمًا وبوابة دفع مرخّصة.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                هل تحتاجون كلمة مرور اللعبة أو رمز التحقق؟
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+              </summary>
+              <p>
+                أبدًا. نطلب معرّف اللاعب (UID) أو اسم المستخدم العام فقط. لا تُدخل
+                كلمة المرور أو رمز 2FA في أي حقل، ولا نطلبها عبر الدعم.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                متى يصل الشحن أو الكود؟
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+              </summary>
+              <p>
+                في المتجر الكامل: أكواد البطاقات والاشتراكات تظهر فور تأكيد الدفع،
+                وشحن الألعاب خلال دقائق حسب اللعبة والمنطقة. في هذه النسخة
+                التجريبية تظهر الأكواد في الإيصال مباشرة.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                هل البطاقات أصلية ومن أي منطقة؟
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+              </summary>
+              <p>
+                البطاقات المعروضة تجريبية لأغراض العرض. في المتجر الفعلي تُحدد
+                منطقة كل بطاقة بوضوح (مثل US) قبل الشراء، ويجب أن تطابق منطقة
+                حسابك.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                ما خدمات التسويق التي تقدمونها؟
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+              </summary>
+              <p>
+                إدارة حملات إعلانية، تحسين محركات البحث، إدارة محتوى، هوية بصرية،
+                وتحليل أداء. لا نبيع متابعين أو لايكات أو مشاهدات وهمية، وأي خدمة
+                تخالف سياسات المنصات لا نقدمها.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                كيف أتابع طلبي؟
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+              </summary>
+              <p>
+                استخدم رقم الطلب والبريد نفسه في قسم «تتبّع طلبك». في هذه النسخة
+                تُحفظ الطلبات في متصفحك الحالي فقط، لذا لن تظهر على جهاز آخر.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                هل يمكنني طلب استرداد؟
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+              </summary>
+              <p>
+                في المتجر الكامل: الأكواد غير المستخدمة قابلة للمراجعة وفق سياسة
+                الاسترداد، ولا تُرد الأكواد المستعملة أو الأرصدة المشحونة. هذه
+                النسخة التجريبية لا تتضمن مدفوعات فعلية.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                لماذا الأسعار بالدولار؟
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+              </summary>
+              <p>
+                العملة الافتراضية هي الدولار الأمريكي (USD) لتوحيد الأسعار عبر
+                المناطق. يظهر الإجمالي والرسوم قبل تأكيد الطلب.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CTA ============================ -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="growth-note reveal" style="position: static; text-align: center; padding: 34px 22px">
+          <span class="eyebrow"><span class="dot"></span> جاهز للبدء؟</span>
+          <h2 class="section-title" style="margin-top: 12px">اختر باقتك الآن، <span class="accent">وسلّمنا الباقي</span></h2>
+          <p style="margin-inline: auto; max-width: 560px">
+            تجربة عربية واضحة من أول ضغطة حتى استلام الكود. تصفّح الألعاب
+            والبطاقات والاشتراكات وخدمات النمو.
+          </p>
+          <div class="hero-actions" style="justify-content: center; margin-top: 20px">
+            <a class="btn btn-gold" href="#games">
+              <svg class="icon" aria-hidden="true"><use href="#i-gamepad" /></svg>
+              تصفّح الألعاب
+            </a>
+            <a class="btn btn-ghost" href="#growth">
+              <svg class="icon" aria-hidden="true"><use href="#i-trending" /></svg>
+              خدمات النمو
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER =========================== -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home" aria-label="ود الخليفة — الرئيسية">
+            <span class="brand-mark" aria-hidden="true"><span>و</span></span>
+            <span class="brand-text">
+              <strong>ود الخليفة</strong>
+              <small>WAD AL-KHALIFA</small>
             </span>
-          </div>
-          <div class="px-5 pt-6 relative z-10">
-            <div class="flex items-center justify-between">
-              <span class="chip bg-black/40 !border-white/20 !text-white">LVL 24</span>
-              <span class="chip bg-black/40 !border-amber-300/30 !text-amber-200"><svg viewBox="0 0 24 24" fill="currentColor" class="w-3 h-3"><circle cx="12" cy="12" r="8" opacity=".4"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg> <span class="ltr">$1,240</span></span>
-            </div>
-            <div class="mt-3">
-              <div class="flex justify-between text-[9px] text-white/70 font-bold"><span>تجربة المستوى التالي</span><span>68%</span></div>
-              <div class="h-2 rounded-full bg-black/40 mt-1 overflow-hidden"><div class="h-full w-[68%] rounded-full bg-gradient-to-l from-amber-300 to-orange-400"></div></div>
-            </div>
-          </div>
-          <div class="relative z-10 grid place-items-center py-9">
-            <div class="absolute w-32 h-32 rounded-full bg-fuchsia-400/40 blur-2xl"></div>
-            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-amber-300 to-rose-500 border-4 border-white/30 grid place-items-center shadow-2xl">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9 text-white" style="transform:translateX(-2px)"><path d="M7 4.8v14.4L19.2 12z"/></svg>
-            </div>
-          </div>
-          <div class="relative z-10 bg-black/50 backdrop-blur px-6 py-3.5 flex items-center justify-around">
-            <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white/40"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.6z"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5 text-white/40"><path d="M6.2 8h11.6l1 11.1a1.6 1.6 0 0 1-1.6 1.4H6.8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5 text-white/40" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1-3.4 4-5 7.5-5s6.5 1.6 7.5 5"/></svg>
-          </div>
+          </a>
+          <p>
+            متجر رقمي عربي لشحن الألعاب، البطاقات، الاشتراكات، وخدمات النمو
+            المشروعة. أسعار واضحة، دعم عربي، وبيانات تبقى ملكك.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>المتجر</h4>
+          <ul>
+            <li><a href="#games">شحن الألعاب</a></li>
+            <li><a href="#cards">البطاقات الرقمية</a></li>
+            <li><a href="#subscriptions">الاشتراكات</a></li>
+            <li><a href="#growth">التسويق والنمو</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>المساعدة</h4>
+          <ul>
+            <li><a href="#track">تتبع الطلب</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+            <li><button type="button" data-policy="terms">شروط الاستخدام</button></li>
+            <li><button type="button" data-policy="privacy">سياسة الخصوصية</button></li>
+            <li><button type="button" data-policy="refund">سياسة الاسترداد</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>تواصل</h4>
+          <ul>
+            <li>
+              <a href="mailto:support@wadalkhalifa.com">support@wadalkhalifa.com</a>
+            </li>
+            <li><a href="#track">متابعة طلب</a></li>
+          </ul>
+          <p class="footer-contact">
+            <svg class="icon" aria-hidden="true" style="width: 14px; height: 14px"><use href="#i-mail" /></svg>
+            بريد تجريبي للعرض
+          </p>
         </div>
       </div>
-      <div class="float-a absolute -right-3 sm:-right-10 top-8 floatcard p-3 flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-cyan-500/20 grid place-items-center text-cyan-300 shrink-0">
-          <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M9.6 17.4V6.4l9.8-2.2v11"/><ellipse cx="6.9" cy="17.6" rx="2.8" ry="2.3"/><ellipse cx="16.7" cy="15.3" rx="2.8" ry="2.3"/></svg>
-        </div>
-        <div><p class="text-sm font-extrabold ltr text-right">+12,400</p><p class="text-[10px] text-slate-400">متابع تيك توك</p></div>
-      </div>
-      <div class="float-b absolute -left-2 sm:-left-12 bottom-24 floatcard p-3 flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-fuchsia-500/20 grid place-items-center text-fuchsia-300 shrink-0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        </div>
-        <div><p class="text-sm font-extrabold ltr text-right">+2.4M</p><p class="text-[10px] text-slate-400">مشاهدة للفيديوهات</p></div>
-      </div>
-      <div class="float-c absolute -bottom-6 right-5 floatcard p-3 flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 grid place-items-center text-emerald-300 shrink-0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="w-5 h-5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 19.5 6.5"/></svg>
-        </div>
-        <div><p class="text-xs font-bold">شحن ود الخليفة اكتمل</p><p class="text-[10px] text-slate-400">خلال 12 دقيقة</p></div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ود الخليفة. جميع الحقوق محفوظة.</span>
+        <span class="made">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg>
+          نسخة عرض ثابتة — الطلبات محلية في المتصفح
+        </span>
       </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- ===== Marquee ===== -->
-<div class="marquee border-y border-white/5 bg-white/[0.02] py-4" dir="ltr">
-  <div class="marquee-track text-slate-500 font-display font-bold text-[13px] tracking-[3px]">
-    <span class="flex items-center gap-10">
-      <span>PUBG MOBILE</span><span class="text-fuchsia-500">✦</span><span>FIFA 24</span><span class="text-cyan-400">✦</span><span>GENSHIN IMPACT</span><span class="text-fuchsia-500">✦</span><span>VALORANT</span><span class="text-cyan-400">✦</span><span>HONKAI: STAR RAIL</span><span class="text-fuchsia-500">✦</span><span>MOBILE LEGENDS</span><span class="text-cyan-400">✦</span><span>FORTNITE</span><span class="text-fuchsia-500">✦</span>
-    </span>
-    <span class="flex items-center gap-10">
-      <span>PUBG MOBILE</span><span class="text-fuchsia-500">✦</span><span>FIFA 24</span><span class="text-cyan-400">✦</span><span>GENSHIN IMPACT</span><span class="text-fuchsia-500">✦</span><span>VALORANT</span><span class="text-cyan-400">✦</span><span>HONKAI: STAR RAIL</span><span class="text-fuchsia-500">✦</span><span>MOBILE LEGENDS</span><span class="text-cyan-400">✦</span><span>FORTNITE</span><span class="text-fuchsia-500">✦</span>
-    </span>
-  </div>
-</div>
-
-<!-- ===== Features ===== -->
-<section id="features" class="py-16 sm:py-20">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto">
-      <span class="sec-label">خدماتنا المتكاملة</span>
-      <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-4">كل ما تحتاجه لتنمي <span class="grad-text">عالمك الرقمي</span></h2>
-      <p class="text-slate-400 text-sm leading-7 mt-3">من شحن الرصيد في ثوانٍ إلى إدارة نمو حسابك بالكامل — فريق واحد متخصص ومنتج رقمية خالصة.</p>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
-      <div class="card card-hover p-6">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 grid place-items-center shadow-lg shadow-orange-500/30">
-          <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.6z"/></svg>
-        </div>
-        <h3 class="font-display font-bold mt-4">شحن خاطف للألعاب</h3>
-        <p class="text-[13px] text-slate-400 leading-7 mt-2">شحن رصيد وتوكنات وإضافات داخلية عبر أعلى منصات اللعب الجوال والكمبيوتر خلال ساعة واحدة.</p>
-      </div>
-      <div class="card card-hover p-6">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-fuchsia-500 grid place-items-center shadow-lg shadow-cyan-500/30">
-          <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white"><path d="M9.6 17.4V6.4l9.8-2.2v11"/><ellipse cx="6.9" cy="17.6" rx="2.8" ry="2.3"/><ellipse cx="16.7" cy="15.3" rx="2.8" ry="2.3"/></svg>
-        </div>
-        <h3 class="font-display font-bold mt-4">نمو تيك توك</h3>
-        <p class="text-[13px] text-slate-400 leading-7 mt-2">متابعون حقيقيون بجلسة تفاعلية وتوزيع ذكي لمحتوى فيديوهاتك يصل لخوارزميتك الطبيعية.</p>
-      </div>
-      <div class="card card-hover p-6">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 grid place-items-center shadow-lg shadow-blue-500/30">
-          <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white"><path d="M15.5 21v-7h2.4l.5-3h-2.9V9.1c0-.9.3-1.5 1.6-1.5h1.4V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.5V14h2.7v7z"/></svg>
-        </div>
-        <h3 class="font-display font-bold mt-4">نمو فيسبوك</h3>
-        <p class="text-[13px] text-slate-400 leading-7 mt-2">تفاعل طبيعي مع صفحاتك عبر صفحة إدارة ذكية، وتشاركات وجروبات مجدولة بالتوقيت المثالي.</p>
-      </div>
-      <div class="card card-hover p-6">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-rose-500 grid place-items-center shadow-lg shadow-fuchsia-500/30">
-          <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white"><path d="M12 20.7C12 20.7 4 15.4 4 9.8 4 7.1 6.1 5 8.7 5c1.4 0 2.7.7 3.3 1.7C12.6 5.7 13.9 5 15.3 5 17.9 5 20 7.1 20 9.8c0 5.6-8 10.9-8 10.9z"/></svg>
-        </div>
-        <h3 class="font-display font-bold mt-4">مشاهدات ولايكات</h3>
-        <p class="text-[13px] text-slate-400 leading-7 mt-2">ضغطة واحدة على التفاعل مع نسب نمو مستدامة — بدون تنبيهات سبامية ولا مخاطرة على حسابك.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Games ===== -->
-<section id="games" class="py-16 sm:py-20">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+  <!-- ============================ DRAWER =========================== -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    aria-labelledby="drawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-head">
       <div>
-        <span class="sec-label">شحن فوري</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-4">مكتبة <span class="grad-text">الشحن الفوري</span></h2>
-        <p class="text-slate-400 text-sm mt-2">حزم رصيد وتوكنات جاهزة مع تسليم إلكتروني فوري — استلم رصيدك بحسابك خلال ساعة واحدة.</p>
+        <h2 id="drawerTitle">سلة التسوق</h2>
+        <span id="drawerCount">0 عنصر</span>
       </div>
-      <div id="gameFilter" class="flex flex-wrap gap-2">
-        <button type="button" class="fbtn active" data-filter="all">الكل</button>
-        <button type="button" class="fbtn" data-filter="instant">شحن فوري</button>
-        <button type="button" class="fbtn" data-filter="standard">خلال 24 ساعة</button>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="إغلاق السلة">
+        <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-lines" id="drawerLines"></div>
+    </div>
+    <div class="drawer-foot">
+      <div class="drawer-total">
+        <span>الإجمالي التقريبي</span>
+        <bdi id="drawerTotal">$0.00</bdi>
       </div>
+      <a class="btn btn-gold" href="#checkout" id="drawerCheckout">
+        إتمام الطلب
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+      </a>
+      <button class="btn btn-ghost" id="drawerContinue" type="button">متابعة التسوق</button>
+      <p>الأسعار نهائية قبل التأكيد. الدفع تجريبي في هذه النسخة.</p>
     </div>
-    <div id="gamesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+  </aside>
 
-      <article class="game-card card card-hover overflow-hidden" data-cat="instant">
-        <div class="relative h-44 bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600">
-          <span class="chip absolute top-3 right-3 !bg-black/40 !border-emerald-300/40 !text-emerald-200">شحن فوري</span>
-          <span class="absolute bottom-3 left-3 font-display font-extrabold text-xl ltr text-right">$8.99</span>
-          <div class="absolute inset-0 grid place-items-center">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 grid place-items-center shadow-xl">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-8 h-8 text-white"><circle cx="12" cy="12" r="7.2"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>
-            </div>
-          </div>
-        </div>
-        <div class="p-4">
-          <h3 class="font-display font-bold">PUBG Mobile — حزمة UC</h3>
-          <p class="text-[13px] text-slate-400 mt-1">1200 وحدة سام • تسليم خلال ساعة</p>
-          <div class="mt-4 flex items-center justify-between">
-            <span class="flex items-center gap-1.5 text-[11px] text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> متوفر في المخزون</span>
-            <button type="button" class="addbtn" data-add="g1" aria-label="أضف PUBG Mobile إلى السلة">
-              <svg class="w-5 h-5 ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              <svg class="w-5 h-5 ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <article class="game-card card card-hover overflow-hidden" data-cat="standard">
-        <div class="relative h-44 bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-700">
-          <span class="chip absolute top-3 right-3 !bg-black/40 !border-amber-300/40 !text-amber-200">خلال 24 ساعة</span>
-          <span class="absolute bottom-3 left-3 font-display font-extrabold text-xl ltr text-right">$12.99</span>
-          <div class="absolute inset-0 grid place-items-center">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 grid place-items-center shadow-xl">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-8 h-8 text-white"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6 15.9 10.5l-1.5 4.5h-4.8L8.1 10.5z"/></svg>
-            </div>
-          </div>
-        </div>
-        <div class="p-4">
-          <h3 class="font-display font-bold">FIFA 24 — Ultimate Team</h3>
-          <p class="text-[13px] text-slate-400 mt-1">2500 نقطة • تسليم خلال 24 ساعة</p>
-          <div class="mt-4 flex items-center justify-between">
-            <span class="flex items-center gap-1.5 text-[11px] text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> متوفر في المخزون</span>
-            <button type="button" class="addbtn" data-add="g2" aria-label="أضف FIFA 24 إلى السلة">
-              <svg class="w-5 h-5 ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              <svg class="w-5 h-5 ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <article class="game-card card card-hover overflow-hidden" data-cat="instant">
-        <div class="relative h-44 bg-gradient-to-br from-cyan-400 via-sky-500 to-blue-700">
-          <span class="chip absolute top-3 right-3 !bg-black/40 !border-emerald-300/40 !text-emerald-200">شحن فوري</span>
-          <span class="absolute bottom-3 left-3 font-display font-extrabold text-xl ltr text-right">$11.49</span>
-          <div class="absolute inset-0 grid place-items-center">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 grid place-items-center shadow-xl">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-8 h-8 text-white"><path d="M7 3.5h10L20.5 9 12 20.5 3.5 9z"/></svg>
-            </div>
-          </div>
-        </div>
-        <div class="p-4">
-          <h3 class="font-display font-bold">Genshin Impact — أحجار جازمة</h3>
-          <p class="text-[13px] text-slate-400 mt-1">160 أحجار • تسليم خلال ساعة</p>
-          <div class="mt-4 flex items-center justify-between">
-            <span class="flex items-center gap-1.5 text-[11px] text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> متوفر في المخزون</span>
-            <button type="button" class="addbtn" data-add="g3" aria-label="أضف Genshin Impact إلى السلة">
-              <svg class="w-5 h-5 ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              <svg class="w-5 h-5 ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <article class="game-card card card-hover overflow-hidden" data-cat="standard">
-        <div class="relative h-44 bg-gradient-to-br from-violet-500 via-purple-500 to-fuchsia-600">
-          <span class="chip absolute top-3 right-3 !bg-black/40 !border-amber-300/40 !text-amber-200">خلال 24 ساعة</span>
-          <span class="absolute bottom-3 left-3 font-display font-extrabold text-xl ltr text-right">$9.99</span>
-          <div class="absolute inset-0 grid place-items-center">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 grid place-items-center shadow-xl">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-white"><path d="m12 2.6 2.7 5.7 6.2.8-4.6 4.2 1.2 6.1L12 16.7l-5.5 2.7 1.2-6.1L3.1 9.1l6.2-.8z"/></svg>
-            </div>
-          </div>
-        </div>
-        <div class="p-4">
-          <h3 class="font-display font-bold">Honkai: Star Rail — كوين زائدون</h3>
-          <p class="text-[13px] text-slate-400 mt-1">300 كوين زائدون • تسليم خلال 24 ساعة</p>
-          <div class="mt-4 flex items-center justify-between">
-            <span class="flex items-center gap-1.5 text-[11px] text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> متوفر في المخزون</span>
-            <button type="button" class="addbtn" data-add="g4" aria-label="أضف Honkai إلى السلة">
-              <svg class="w-5 h-5 ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              <svg class="w-5 h-5 ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <article class="game-card card card-hover overflow-hidden" data-cat="standard">
-        <div class="relative h-44 bg-gradient-to-br from-rose-500 via-red-500 to-orange-600">
-          <span class="chip absolute top-3 right-3 !bg-black/40 !border-amber-300/40 !text-amber-200">خلال 24 ساعة</span>
-          <span class="absolute bottom-3 left-3 font-display font-extrabold text-xl ltr text-right">$14.99</span>
-          <div class="absolute inset-0 grid place-items-center">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 grid place-items-center shadow-xl">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-white"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.6z"/></svg>
-            </div>
-          </div>
-        </div>
-        <div class="p-4">
-          <h3 class="font-display font-bold">Valorant — حزمة فانتوم</h3>
-          <p class="text-[13px] text-slate-400 mt-1">3200 رصيد • تسليم خلال 24 ساعة</p>
-          <div class="mt-4 flex items-center justify-between">
-            <span class="flex items-center gap-1.5 text-[11px] text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> متوفر في المخزون</span>
-            <button type="button" class="addbtn" data-add="g5" aria-label="أضف Valorant إلى السلة">
-              <svg class="w-5 h-5 ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              <svg class="w-5 h-5 ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <article class="game-card card card-hover overflow-hidden" data-cat="instant">
-        <div class="relative h-44 bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-700">
-          <span class="chip absolute top-3 right-3 !bg-black/40 !border-emerald-300/40 !text-emerald-200">شحن فوري</span>
-          <span class="absolute bottom-3 left-3 font-display font-extrabold text-xl ltr text-right">$7.99</span>
-          <div class="absolute inset-0 grid place-items-center">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 grid place-items-center shadow-xl">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-8 h-8 text-white"><path d="M3 8.5 7.5 11.2 12 5l4.5 6.2L21 8.5 19.4 18H4.6z"/></svg>
-            </div>
-          </div>
-        </div>
-        <div class="p-4">
-          <h3 class="font-display font-bold">Mobile Legends — كوين</h3>
-          <p class="text-[13px] text-slate-400 mt-1">1000 كوين • شحن فوري</p>
-          <div class="mt-4 flex items-center justify-between">
-            <span class="flex items-center gap-1.5 text-[11px] text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> متوفر في المخزون</span>
-            <button type="button" class="addbtn" data-add="g6" aria-label="أضف Mobile Legends إلى السلة">
-              <svg class="w-5 h-5 ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              <svg class="w-5 h-5 ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </article>
-
-    </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg>
+    <span id="toastText"></span>
   </div>
-</section>
 
-<!-- ===== Growth ===== -->
-<section id="growth" class="py-16 sm:py-20">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto">
-      <span class="sec-label">نمو التواصل الاجتماعي</span>
-      <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-4">كبّر متابعي <span class="grad-text">تيك توك وفيسبوك</span></h2>
-      <p class="text-slate-400 text-sm leading-7 mt-3">خدمات نموّ احترافية بتصنيف ذكي، تدرج طبيعي، وضمان زيادة أو استرداد كامل.</p>
+  <!-- ========================== RECEIPT ============================ -->
+  <dialog id="receiptDialog" class="receipt-dialog" aria-labelledby="receiptTitle">
+    <div class="dialog-head">
+      <h2 id="receiptTitle">إيصال الطلب</h2>
+      <button class="dialog-close" type="button" data-close aria-label="إغلاق الإيصال">
+        <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
     </div>
-    <div class="grid lg:grid-cols-2 gap-5 mt-10">
-
-      <!-- TikTok -->
-      <div class="card p-6 relative overflow-hidden io">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 to-fuchsia-500 grid place-items-center">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white"><path d="M9.6 17.4V6.4l9.8-2.2v11"/><ellipse cx="6.9" cy="17.6" rx="2.8" ry="2.3"/><ellipse cx="16.7" cy="15.3" rx="2.8" ry="2.3"/></svg>
-            </div>
-            <div><h3 class="font-display font-bold">نمو تيك توك</h3><p class="text-[11px] text-slate-500">فيديوهات قصيرة ومتابعين</p></div>
-          </div>
-          <span class="chip !border-cyan-400/40 !bg-cyan-500/10 !text-cyan-300">الأسرع نمواً</span>
-        </div>
-        <div class="mt-5 space-y-2">
-          <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <div class="min-w-0"><p class="text-sm font-bold">10,000 متابع جديد</p><p class="text-[11px] text-slate-400">تدرج طبيعي خلال 7–14 يوماً</p></div>
-            <div class="ms-auto flex items-center gap-3 shrink-0"><p class="font-extrabold ltr text-sm">$12.00</p><button type="button" class="btn-mini" data-add="t1">أضف</button></div>
-          </div>
-          <div class="flex items-center gap-3 rounded-xl border border-fuchsia-400/25 bg-fuchsia-500/[0.06] p-3">
-            <div class="min-w-0"><p class="text-sm font-bold">50,000 متابع + ضمان</p><p class="text-[11px] text-slate-400">تدرج خلال 30 يوماً مع متابعة دورية</p></div>
-            <div class="ms-auto flex items-center gap-3 shrink-0"><p class="font-extrabold ltr text-sm">$39.00</p><button type="button" class="btn-mini" data-add="t2">أضف</button></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Facebook -->
-      <div class="card p-6 relative overflow-hidden io">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 grid place-items-center">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white"><path d="M15.5 21v-7h2.4l.5-3h-2.9V9.1c0-.9.3-1.5 1.6-1.5h1.4V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.5V14h2.7v7z"/></svg>
-            </div>
-            <div><h3 class="font-display font-bold">نمو فيسبوك</h3><p class="text-[11px] text-slate-500">صفحات وجروبات وتجارب</p></div>
-          </div>
-          <span class="chip !border-blue-400/40 !bg-blue-500/10 !text-blue-300">نمو مستقر</span>
-        </div>
-        <div class="mt-5 space-y-2">
-          <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <div class="min-w-0"><p class="text-sm font-bold">5,000 متابع</p><p class="text-[11px] text-slate-400">تفاعل حقيقي خلال 14 يوماً</p></div>
-            <div class="ms-auto flex items-center gap-3 shrink-0"><p class="font-extrabold ltr text-sm">$8.00</p><button type="button" class="btn-mini" data-add="f1">أضف</button></div>
-          </div>
-          <div class="flex items-center gap-3 rounded-xl border border-blue-400/25 bg-blue-500/[0.06] p-3">
-            <div class="min-w-0"><p class="text-sm font-bold">25,000 متابع</p><p class="text-[11px] text-slate-400">+ تشاركات ومعاين صفحة مجدولة</p></div>
-            <div class="ms-auto flex items-center gap-3 shrink-0"><p class="font-extrabold ltr text-sm">$27.00</p><button type="button" class="btn-mini" data-add="f2">أضف</button></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Checkout ===== -->
-<section id="checkout" class="py-16 sm:py-20">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto">
-      <span class="sec-label">التحصيل والدفع</span>
-      <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-4">أكمل طلبك <span class="grad-text">بأمان 100%</span></h2>
-    </div>
-
-    <form id="orderForm" class="grid lg:grid-cols-5 gap-6 mt-10" novalidate>
-      <div class="lg:col-span-3 space-y-5">
-        <div class="card p-5">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-display font-bold">سلة المشتريات</h3>
-            <span id="cartCount2" class="text-xs text-slate-400">0 منتج</span>
-          </div>
-          <div id="cartItems"></div>
-          <div id="emptyCart" class="text-center py-12">
-            <p class="mt-3 font-bold">سلتك فارغة</p>
-            <p class="text-sm text-slate-400 mt-1">أضف ألعاب شحن أو باقات نمو اجتماعية للبدء</p>
-            <a href="#games" class="btn-mini inline-block mt-4">تصفح المتجر</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-2 space-y-5">
-        <div class="card p-5">
-          <h3 class="font-display font-bold mb-4">ملخص الطلب</h3>
-          <div class="space-y-2.5 text-sm">
-            <div class="flex justify-between"><span class="text-slate-400">المجموع الفرعي</span><span id="subVal" class="num font-bold ltr">$0.00</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">التسليم</span><span class="text-emerald-300 font-bold">مجاني</span></div>
-          </div>
-          <div class="my-4 border-t border-dashed border-white/15"></div>
-          <div class="flex justify-between items-center">
-            <span class="font-bold">الإجمالي</span>
-            <span id="totalVal" class="font-display text-3xl font-extrabold grad-text ltr num">$0.00</span>
-          </div>
-          <button id="payBtn" type="submit" class="btn-primary w-full mt-4 py-3.5 rounded-xl font-display font-bold flex items-center justify-center gap-2 text-white">
-            <span id="payBtnText">ادفع الآن • $0.00</span>
-          </button>
-        </div>
-      </div>
-    </form>
-  </div>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section id="faq" class="py-16 sm:py-20">
-  <div class="mx-auto max-w-3xl px-4 sm:px-6">
-    <div class="text-center">
-      <span class="sec-label">الأسئلة الشائعة</span>
-      <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-4">كل شيء تريد معرفته عن متجر ود الخليفة</h2>
-    </div>
-    <div class="space-y-3 mt-8">
-      <div class="faq-item card overflow-hidden">
-        <button class="faq-q w-full flex items-center justify-between gap-4 p-5 text-right">
-          <h4 class="font-bold text-[15px]">هل المتابعون واللايكات المدفوعة أشخاص حقيقيون؟</h4>
-          <span class="chev w-8 h-8 shrink-0 rounded-full border border-white/15 grid place-items-center">▼</span>
+    <div class="dialog-body">
+      <div id="receiptContent"></div>
+      <div class="dialog-actions">
+        <button class="btn btn-gold btn-sm" id="printReceipt" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-printer" /></svg>
+          طباعة
         </button>
-        <div class="faq-a px-5"><p class="pb-5 text-sm text-slate-400 leading-8">نعم، نقدم خدمات نمو متدرجة وآمنة بالكامل على حساباتك.</p></div>
+        <button class="btn btn-ghost btn-sm" id="copyOrderNumber" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+          نسخ رقم الطلب
+        </button>
+        <button class="btn btn-ghost btn-sm" type="button" data-close>
+          إغلاق
+        </button>
       </div>
     </div>
-  </div>
-</section>
-</main>
+  </dialog>
 
-<footer class="border-t border-white/10 bg-[#0a0f1d]/80 py-6 text-center text-slate-500 text-xs">
-  <p>© <span id="year">2026</span> متجر ود الخليفة. جميع الحقوق محفوظة.</p>
-</footer>
+  <!-- ========================== POLICIES =========================== -->
+  <dialog id="policyTerms" aria-labelledby="policyTermsTitle">
+    <div class="dialog-head">
+      <h2 id="policyTermsTitle">شروط الاستخدام</h2>
+      <button class="dialog-close" type="button" data-close aria-label="إغلاق">
+        <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
+    </div>
+    <div class="dialog-body policy-content">
+      <p class="policy-draft">مسودة تجريبية لأغراض العرض — تحتاج مراجعة مختص قانوني قبل الإطلاق.</p>
+      <h3>1. طبيعة الخدمة</h3>
+      <p>ود الخليفة متجر رقمي لبيع شحن الألعاب، البطاقات الرقمية، اشتراكات التطبيقات، وخدمات النمو المشروعة. جميع المنتجات المعروضة هنا تجريبية.</p>
+      <h3>2. بيانات التسليم</h3>
+      <p>يلتزم العميل بإدخال بيانات صحيحة (UID أو بريد). لا نطلب كلمة المرور أو رموز التحقق، ولا نتحمل مسؤولية بيانات خاطئة أدخلها العميل.</p>
+      <h3>3. الأسعار والدفع</h3>
+      <p>الأسعار بالدولار الأمريكي وتشمل ما يظهر في ملخص الطلب. في هذه النسخة لا يوجد دفع حقيقي ولا تُخصم أي مبالغ.</p>
+      <h3>4. التسليم</h3>
+      <p>تُسلّم الأكواد الرقمية عبر الإيصال بعد تأكيد الدفع. قد يتطلب شحن الألعاب وقتًا إضافيًا حسب اللعبة والمنطقة.</p>
+      <h3>5. الاستخدام المقبول</h3>
+      <p>يُمنع استخدام الخدمة في أي نشاط مخالف للقانون أو لسياسات المنصات، بما في ذلك شراء متابعين أو تفاعل وهمي.</p>
+    </div>
+  </dialog>
 
-<script>
-const PRODUCTS={
- g1:{name:'PUBG Mobile — حزمة UC 1200',sub:'شحن فوري • خلال ساعة',price:8.99,grad:'from-amber-400 to-orange-600',icon:'cross'},
- g2:{name:'FIFA 24 — Ultimate Team 2500',sub:'شحن رصيد • خلال 24 ساعة',price:12.99,grad:'from-emerald-400 to-teal-600',icon:'ball'},
- g3:{name:'Genshin Impact — 160 أحجار جازمة',sub:'شحن فوري • خلال ساعة',price:11.49,grad:'from-cyan-400 to-sky-600',icon:'gem'},
- g4:{name:'Honkai: Star Rail — كوين زائدون',sub:'شحن رصيد • خلال 24 ساعة',price:9.99,grad:'from-violet-500 to-fuchsia-600',icon:'star'},
- g5:{name:'Valorant — حزمة فانتوم',sub:'شحن رصيد • خلال 24 ساعة',price:14.99,grad:'from-rose-500 to-red-600',icon:'bolt'},
- g6:{name:'Mobile Legends — كوين',sub:'شحن فوري • خلال ساعة',price:7.99,grad:'from-sky-400 to-blue-600',icon:'crown'},
- t1:{name:'تيك توك — 10,000 متابع جديد',sub:'تدرج طبيعي خلال 7–14 يوماً',price:12,grad:'from-cyan-400 to-fuchsia-500',icon:'note'},
- t2:{name:'تيك توك — 50,000 متابع + ضمان',sub:'تدرج خلال 30 يوماً',price:39,grad:'from-cyan-400 to-fuchsia-500',icon:'note'},
- f1:{name:'فيسبوك — 5,000 متابع',sub:'تفاعل حقيقي خلال 14 يوماً',price:8,grad:'from-blue-500 to-indigo-600',icon:'fb'},
- f2:{name:'فيسبوك — 25,000 متابع',sub:'+ تشاركات ومعاين صفحة',price:27,grad:'from-blue-500 to-indigo-600',icon:'fb'}
-};
-const cart=new Map();
-const $=s=>document.querySelector(s);
-const fmt=n=>'$'+n.toFixed(2);
-function renderCart(){
-  let sub=0, count=0;
-  cart.forEach((q,id)=>{ sub+=PRODUCTS[id].price*q; count+=q; });
-  $('#subVal').textContent=fmt(sub);
-  $('#totalVal').textContent=fmt(sub);
-  $('#cartCount').textContent=count;
-  $('#cartCount2').textContent=count+' منتج';
-  const empty=count===0;
-  $('#emptyCart').style.display=empty?'block':'none';
-  const box=$('#cartItems');
-  box.innerHTML='';
-  cart.forEach((q,id)=>{
-    const p=PRODUCTS[id];
-    box.innerHTML+=`<div class="flex justify-between items-center py-2 border-b border-white/5 text-sm">
-      <span>${p.name} (x${q})</span>
-      <span class="ltr font-bold">${fmt(p.price*q)}</span>
-    </div>`;
-  });
-}
-document.addEventListener('click',e=>{
-  const add=e.target.closest('[data-add]');
-  if(add){
-    const id=add.dataset.add;
-    cart.set(id,(cart.get(id)||0)+1);
-    renderCart();
-    alert('تمت الإضافة إلى سلة متجر ود الخليفة بنجاح!');
-  }
-});
-$('#orderForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(cart.size===0){ alert('سلتك فارغة!'); return; }
-  alert('تم استلام طلبك بنجاح في متجر ود الخليفة!');
-  cart.clear(); renderCart();
-});
-$('#year').textContent=new Date().getFullYear();
-</script>
+  <dialog id="policyPrivacy" aria-labelledby="policyPrivacyTitle">
+    <div class="dialog-head">
+      <h2 id="policyPrivacyTitle">سياسة الخصوصية</h2>
+      <button class="dialog-close" type="button" data-close aria-label="إغلاق">
+        <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
+    </div>
+    <div class="dialog-body policy-content">
+      <p class="policy-draft">مسودة تجريبية لأغراض العرض — تحتاج مراجعة مختص قانوني قبل الإطلاق.</p>
+      <h3>ما نجمعه</h3>
+      <p>في هذه النسخة الثابتة: لا يُرسل أي شيء إلى خادم. تُحفظ السلة والطلبات التجريبية في متصفحك (localStorage) فقط، ويمكنك حذفها بمسح بيانات الموقع.</p>
+      <h3>ما لا نجمعه</h3>
+      <p>لا نجمع كلمات المرور أو رموز التحقق أو بيانات البطاقات البنكية. لا نستخدم أدوات تتبع إعلانية في هذه الصفحة.</p>
+      <h3>الدعم</h3>
+      <p>عند مراسلة بريد الدعم، لا ترسل بيانات حساسة. سنطلب فقط رقم الطلب والبريد المرتبط به.</p>
+      <h3>ملفات تعريف الارتباط</h3>
+      <p>لا نستخدم كوكيز للتحليل. يعتمد الموقع على التخزين المحلي لتشغيل السلة والتتبع التجريبي.</p>
+    </div>
+  </dialog>
+
+  <dialog id="policyRefund" aria-labelledby="policyRefundTitle">
+    <div class="dialog-head">
+      <h2 id="policyRefundTitle">سياسة الاسترداد</h2>
+      <button class="dialog-close" type="button" data-close aria-label="إغلاق">
+        <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
+    </div>
+    <div class="dialog-body policy-content">
+      <p class="policy-draft">مسودة تجريبية لأغراض العرض — تحتاج مراجعة مختص قانوني قبل الإطلاق.</p>
+      <h3>الأكواد غير المستخدمة</h3>
+      <p>يمكن مراجعة طلب استرداد للأكواد الرقمية غير المستخدمة خلال 24 ساعة من التسليم، وفق حالة الطلب.</p>
+      <h3>الأكواد المستخدمة</h3>
+      <p>لا يمكن استرداد الأكواد التي استُخدمت أو الأرصدة التي شُحنت على الحساب، لأنها غير قابلة للإلغاء من المزود.</p>
+      <h3>خدمات التسويق</h3>
+      <p>تُحدد شروط الإلغاء في عرض الخدمة قبل البدء، وتعتمد على ما تم تنفيذه فعليًا من عمل.</p>
+      <h3>هذه النسخة</h3>
+      <p>لا توجد مدفوعات حقيقية في نسخة GitHub Pages، لذا لا تنطبق استردادات مالية عليها.</p>
+    </div>
+  </dialog>
+
+  <script src="./assets/app.js"></script>
 </body>
 </html>
